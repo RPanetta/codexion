@@ -14,21 +14,24 @@
 
 //Put the skipped coders back into the heap with their original keys,
 //as if they'd never been removed.
-static void restore_skipped_nodes(t_simulation *simulation, int count)
+static void	restore_skipped_nodes(t_simulation *simulation, int count)
 {
-    while (count > 0)
-    {
-        count--;
-        heap_push(&simulation->waiting_queue, simulation->skipped_nodes[count]);
-    }
+	while (count > 0)
+	{
+		count--;
+		heap_push(&simulation->waiting_queue, simulation->skipped_nodes[count]);
+	}
 }
 
 // look for the best coder who can already compile
 // It removes coders from the heap in priority order (the smallest one first).
-// If their dongles are ready, it found the one it was looking for: it stores it in ready_node and stops.
-// If not, it stores it in skipped_nodes (the auxiliary notebook) and continues with the next one.
-// At the end, it puts the skipped ones back into the heap and reports whether it found someone (1) or not (0).
-int pop_ready_coder(t_simulation *simulation, t_heap_node *ready_node)
+// If their dongles are ready, it found the one it was looking for:
+// it stores it in ready_node and stops.
+// If not, it stores it in skipped_nodes (the auxiliary notebook) and
+// continues with the next one.
+// At the end, it puts the skipped ones back into the heap and
+// reports whether it found someone (1) or not (0).
+int	pop_ready_coder(t_simulation *simulation, t_heap_node *ready_node)
 {
 	t_heap		*queue;
 	t_heap_node	node;

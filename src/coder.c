@@ -6,7 +6,7 @@
 /*   By: rpanetta <rpanetta@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 12:39:38 by rpanetta          #+#    #+#             */
-/*   Updated: 2026/11/27 19:35:32 by rpanetta         ###   ########.fr       */
+/*   Updated: 2026/11/30 15:33:42 by rpanetta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,9 +43,9 @@ static void	refactor_phase(t_coder *coder)
 	sleep_ms(coder->simulation, coder->simulation->config.time_to_refactor);
 }
 
-static void *lone_coder_routine(t_coder *coder)
+static void	*lone_coder_routine(t_coder *coder)
 {
-	print_status(coder->simulation, coder->id + 1, "has taken a dongle");
+	print_status(coder->simulation, coder->id, "has taken a dongle");
 	return (NULL);
 }
 

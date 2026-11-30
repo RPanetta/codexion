@@ -6,7 +6,7 @@
 /*   By: rpanetta <rpanetta@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 15:11:54 by rpanetta          #+#    #+#             */
-/*   Updated: 2026/11/28 16:51:19 by rpanetta         ###   ########.fr       */
+/*   Updated: 2026/11/30 15:41:16 by rpanetta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,6 +80,8 @@ static int	init_global_mutexes(t_simulation *simulation)
 }
 
 //Assign initial values ​​to each coder and create its mutex
+//coder: stores the address of the current coder in a pointer
+//coder->id: each coder receives their id
 static int	init_coders(t_simulation *simulation)
 {
 	int		index;
@@ -88,8 +90,8 @@ static int	init_coders(t_simulation *simulation)
 	index = 0;
 	while (index < simulation->config.number_of_coders)
 	{
-		coder = &simulation->coders[index]; //stores the address of the current coder in a pointer
-		coder->id = index; //each coder receives their id
+		coder = &simulation->coders[index];
+		coder->id = index;
 		coder->compile_count = 0;
 		coder->last_compile_start = 0;
 		coder->simulation = simulation;
@@ -123,8 +125,7 @@ int	init_simulation(t_simulation *simulation)
 	{
 		destroy_global_mutexes(simulation);
 		free_memory(simulation);
-		return (print_error
-            ("Mutex initialization failed"));
+		return (print_error ("Mutex initialization failed"));
 	}
 	return (0);
 }

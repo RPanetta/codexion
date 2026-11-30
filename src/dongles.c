@@ -6,7 +6,7 @@
 /*   By: rpanetta <rpanetta@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:52:42 by rpanetta          #+#    #+#             */
-/*   Updated: 2026/11/27 19:28:05 by rpanetta         ###   ########.fr       */
+/*   Updated: 2026/11/30 15:39:07 by rpanetta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,8 +50,8 @@ static void	wait_for_change(t_simulation *simulation)
 		pthread_cond_timedwait(&simulation->dongle_condition,
 			&simulation->dongle_mutex, &wake_time);
 	}
-
 }
+
 //- lock dongle_mutex so no other thread can access the dongle or
 //the request queue
 //- create a request with the coder's priority key and ID,

@@ -6,7 +6,7 @@
 /*   By: rpanetta <rpanetta@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 18:17:20 by rpanetta          #+#    #+#             */
-/*   Updated: 2026/11/28 18:16:25 by rpanetta         ###   ########.fr       */
+/*   Updated: 2026/11/30 15:44:44 by rpanetta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,7 +80,7 @@ struct s_simulation
 	t_heap_node		*skipped_nodes;
 	pthread_mutex_t	dongle_mutex;
 	pthread_cond_t	dongle_condition;
-    pthread_t       monitor_thread;
+	pthread_t		monitor_thread;
 } ;
 
 int			print_error(char *message);
@@ -116,5 +116,6 @@ int			pop_ready_coder(t_simulation *simulation, t_heap_node *ready_node);
 int			assign_ready_dongles(t_simulation *simulation);
 int			acquire_dongles(t_coder *coder);
 void		release_dongles(t_coder *coder);
+void		*monitor_routine(void *argument);
 
 #endif

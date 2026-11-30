@@ -6,7 +6,7 @@
 /*   By: rpanetta <rpanetta@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 13:08:05 by rpanetta          #+#    #+#             */
-/*   Updated: 2026/11/28 20:39:13 by rpanetta         ###   ########.fr       */
+/*   Updated: 2026/11/30 15:44:10 by rpanetta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,11 +69,11 @@ static void	join_coder_threads(t_simulation *simulation, int count)
 	}
 }
 
-static int  abort_simulation(t_simulation *simulation, int created_count)
+static int	abort_simulation(t_simulation *simulation, int created_count)
 {
-    stop_simulation(simulation);
-    join_coder_threads(simulation, created_count);
-    return (print_error("Thread creation failed"));
+	stop_simulation(simulation);
+	join_coder_threads(simulation, created_count);
+	return (print_error("Thread creation failed"));
 }
 
 //Set the timestamps - create the threads - wait for them to finish.
@@ -83,13 +83,19 @@ static int  abort_simulation(t_simulation *simulation, int created_count)
 int	run_simulation(t_simulation *simulation)
 {
 	int	created_count;
-    int result;
+	int	result;
 
 	set_start_times(simulation);
 	created_count = create_coder_threads(simulation);
 	if (created_count < simulation->config.number_of_coders)
 		return (abort_simulation(simulation, created_count));
-    result =
+	result = pthread_create(&simulation->monitor_thread, NULL,
+			monitor_routine, simulation);
+	if (result != 0)
+	{
+		return (abort_simulation(simulation, created_count));
+	}
 	join_coder_threads(simulation, created_count);
+	pthread_join(simulation->monitor_thread, NULL);
 	return (0);
 }
