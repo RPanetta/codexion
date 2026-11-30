@@ -6,7 +6,7 @@
 /*   By: rpanetta <rpanetta@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 15:11:54 by rpanetta          #+#    #+#             */
-/*   Updated: 2026/11/30 15:41:16 by rpanetta         ###   ########.fr       */
+/*   Updated: 2026/11/30 17:59:18 by rpanetta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,10 @@ static int	allocate_memory(t_simulation *simulation)
 	simulation->coders = malloc(sizeof(t_coder) * total);
 	simulation->dongles = malloc(sizeof(t_dongle) * total);
 	simulation->skipped_nodes = malloc(sizeof(t_heap_node) * total);
+	simulation->dongle_reserved = malloc(sizeof(int) * total);
 	if (simulation->coders == NULL || simulation->dongles == NULL
-		|| simulation->skipped_nodes == NULL)
+		|| simulation->skipped_nodes == NULL
+		|| simulation->dongle_reserved == NULL)
 	{
 		free_memory(simulation);
 		return (1);

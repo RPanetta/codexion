@@ -23,6 +23,23 @@ static void	restore_skipped_nodes(t_simulation *simulation, int count)
 	}
 }
 
+static int	can_assign_coder(t_simulation *simulation, int coder_id)
+{
+	int	right_index;
+
+	right_index = get_right_dongle_index(simulation, coder_id);
+	if (are_dongles_ready(simulation, coder_id) == 0)
+	{
+		simulation->dongle_reserved[coder_id] = 1;
+		simulation->dongle_reserved[right_index] = 1;
+		return (0);
+	}
+	if (simulation->dongle_reserved[coder_id] == 1
+		|| simulation->dongle_reserved[right_index] == 1)
+		return (0);
+	return (1);
+}
+
 // look for the best coder who can already compile
 // It removes coders from the heap in priority order (the smallest one first).
 // If their dongles are ready, it found the one it was looking for:
@@ -39,12 +56,13 @@ int	pop_ready_coder(t_simulation *simulation, t_heap_node *ready_node)
 	int			found;
 
 	queue = &simulation->waiting_queue;
+	memset(simulation->dongle_reserved, 0, sizeof(int) * queue->capacity);
 	skipped_count = 0;
 	found = 0;
 	while (found == 0 && queue->size > 0)
 	{
 		node = heap_pop(queue);
-		found = are_dongles_ready(simulation, node.coder_id);
+		found = can_assign_coder(simulation, node.coder_id);
 		if (found == 1)
 			*ready_node = node;
 		else

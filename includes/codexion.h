@@ -6,7 +6,7 @@
 /*   By: rpanetta <rpanetta@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 18:17:20 by rpanetta          #+#    #+#             */
-/*   Updated: 2026/11/30 15:44:44 by rpanetta         ###   ########.fr       */
+/*   Updated: 2026/11/30 17:50:31 by rpanetta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,6 +81,7 @@ struct s_simulation
 	pthread_mutex_t	dongle_mutex;
 	pthread_cond_t	dongle_condition;
 	pthread_t		monitor_thread;
+	int				*dongle_reserved;
 } ;
 
 int			print_error(char *message);

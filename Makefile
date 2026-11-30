@@ -6,7 +6,7 @@
 #    By: rpanetta <rpanetta@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/12 14:53:14 by rpanetta          #+#    #+#              #
-#    Updated: 2026/11/30 12:46:06 by rpanetta         ###   ########.fr        #
+#    Updated: 2026/11/30 18:21:41 by rpanetta         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -36,7 +36,7 @@ CC = cc
 
 RM = rm -f
 
-FLAGS = -Wall -Wextra -Werror -pthread -Iincludes
+FLAGS = -Wall -Wextra -Werror -pthread -Iincludes #-fsanitize=thread -g
 
 all: $(NAME)
 

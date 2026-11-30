@@ -6,7 +6,7 @@
 /*   By: rpanetta <rpanetta@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 15:47:51 by rpanetta          #+#    #+#             */
-/*   Updated: 2026/11/30 15:33:15 by rpanetta         ###   ########.fr       */
+/*   Updated: 2026/11/30 18:00:38 by rpanetta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,7 @@ void	free_memory(t_simulation *simulation)
 {
 	heap_destroy(&simulation->waiting_queue);
 	free(simulation->skipped_nodes);
+	free(simulation->dongle_reserved);
 	free(simulation->coders);
 	free(simulation->dongles);
 }

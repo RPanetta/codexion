@@ -6,7 +6,7 @@
 /*   By: rpanetta <rpanetta@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:52:42 by rpanetta          #+#    #+#             */
-/*   Updated: 2026/11/30 15:39:07 by rpanetta         ###   ########.fr       */
+/*   Updated: 2026/11/30 17:44:11 by rpanetta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,11 @@ static void	wait_for_change(t_simulation *simulation)
 	struct timespec	wake_time;
 
 	cooldown_end = get_next_cooldown_end(simulation);
+	if (assign_ready_dongles(simulation) > 0)
+	{
+		pthread_cond_broadcast(&simulation->dongle_condition);
+		return ;
+	}
 	if (cooldown_end == 0)
 		pthread_cond_wait(&simulation->dongle_condition,
 			&simulation->dongle_mutex);
