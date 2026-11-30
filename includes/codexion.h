@@ -6,7 +6,7 @@
 /*   By: rpanetta <rpanetta@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 18:17:20 by rpanetta          #+#    #+#             */
-/*   Updated: 2026/11/26 16:09:00 by rpanetta         ###   ########.fr       */
+/*   Updated: 2026/11/28 18:16:25 by rpanetta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,6 +80,7 @@ struct s_simulation
 	t_heap_node		*skipped_nodes;
 	pthread_mutex_t	dongle_mutex;
 	pthread_cond_t	dongle_condition;
+    pthread_t       monitor_thread;
 } ;
 
 int			print_error(char *message);

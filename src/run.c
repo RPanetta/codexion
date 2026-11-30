@@ -6,7 +6,7 @@
 /*   By: rpanetta <rpanetta@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 13:08:05 by rpanetta          #+#    #+#             */
-/*   Updated: 2026/11/19 16:01:34 by rpanetta         ###   ########.fr       */
+/*   Updated: 2026/11/28 20:39:13 by rpanetta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,6 +69,13 @@ static void	join_coder_threads(t_simulation *simulation, int count)
 	}
 }
 
+static int  abort_simulation(t_simulation *simulation, int created_count)
+{
+    stop_simulation(simulation);
+    join_coder_threads(simulation, created_count);
+    return (print_error("Thread creation failed"));
+}
+
 //Set the timestamps - create the threads - wait for them to finish.
 //If not all threads could be created, it first signals the simulation
 //to stop so the existing threads can exit, then waits for them to finish
@@ -76,15 +83,13 @@ static void	join_coder_threads(t_simulation *simulation, int count)
 int	run_simulation(t_simulation *simulation)
 {
 	int	created_count;
+    int result;
 
 	set_start_times(simulation);
 	created_count = create_coder_threads(simulation);
 	if (created_count < simulation->config.number_of_coders)
-	{
-		stop_simulation(simulation);
-		join_coder_threads(simulation, created_count);
-		return (print_error("Thread creation failed"));
-	}
+		return (abort_simulation(simulation, created_count));
+    result =
 	join_coder_threads(simulation, created_count);
 	return (0);
 }

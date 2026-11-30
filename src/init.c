@@ -6,7 +6,7 @@
 /*   By: rpanetta <rpanetta@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 15:11:54 by rpanetta          #+#    #+#             */
-/*   Updated: 2026/11/27 18:49:12 by rpanetta         ###   ########.fr       */
+/*   Updated: 2026/11/28 16:51:19 by rpanetta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -123,7 +123,8 @@ int	init_simulation(t_simulation *simulation)
 	{
 		destroy_global_mutexes(simulation);
 		free_memory(simulation);
-		return (print_error("Mutex initialization failed"));
+		return (print_error
+            ("Mutex initialization failed"));
 	}
 	return (0);
 }
