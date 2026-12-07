@@ -6,7 +6,7 @@
 /*   By: rpanetta <rpanetta@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:52:42 by rpanetta          #+#    #+#             */
-/*   Updated: 2026/11/30 17:44:11 by rpanetta         ###   ########.fr       */
+/*   Updated: 2026/12/04 12:15:19 by rpanetta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,8 @@ static long long	get_request_key(t_coder *coder)
 		return (coder->last_compile_start + simulation->config.time_to_burnout);
 	}
 	simulation->next_ticket++;
+	if (strcmp(simulation->config.scheduler, "lifo") == 0)
+		return (-simulation->next_ticket);
 	return (simulation->next_ticket);
 }
 

@@ -118,7 +118,7 @@ make re     # fclean + make
 
 ## Blocking cases handled
 
-### Deadlock prevention
+### Deadlock prevention (Coffman's conditions)
 
 A deadlock needs four conditions at the same time. We break the **hold and wait** condition:
 
